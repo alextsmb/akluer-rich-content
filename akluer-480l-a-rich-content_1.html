@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKLUER 480L-A — Річ контент</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#00c853;--dark:#0d0d0d;--dark2:#111111;--dark3:#181818;
+  --card:#1c1c1c;--border:#272727;--muted:#888;--r:20px;
+}
+body{background:#fff;font-family:'Inter',sans-serif;color:#f0f0f0;max-width:1200px;margin:0 auto}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:580px;background:var(--dark);overflow:hidden}
+.hero-img{overflow:hidden;position:relative}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.hero-img::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,var(--dark))}
+.hero-body{padding:64px 52px 64px 40px;display:flex;flex-direction:column;justify-content:center}
+.tag-small{font-family:'Unbounded',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+.h1{font-family:'Unbounded',sans-serif;font-size:38px;font-weight:900;line-height:1.1;color:#fff;margin-bottom:18px}
+.h1 em{color:var(--green);font-style:normal}
+.desc{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:32px;max-width:360px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(0,200,83,.12);border:1px solid rgba(0,200,83,.3);color:var(--green);padding:6px 14px;border-radius:30px;font-size:12px;font-weight:600}
+
+/* STATS */
+.stats{background:var(--green);display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 20px;text-align:center;border-right:1px solid rgba(0,0,0,.12)}
+.stat:last-child{border:none}
+.stat-v{font-family:'Unbounded',sans-serif;font-size:30px;font-weight:900;color:#000;line-height:1;margin-bottom:5px}
+.stat-l{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:rgba(0,0,0,.6)}
+
+/* SECTION */
+.sec{padding:72px 56px}
+.sec-d{background:var(--dark)}.sec-d2{background:var(--dark2)}.sec-d3{background:var(--dark3)}
+.stag{font-family:'Unbounded',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+.sh{font-family:'Unbounded',sans-serif;font-size:26px;font-weight:800;color:#fff;line-height:1.25;margin-bottom:32px}
+
+/* SPLIT */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:500px}
+.simg{overflow:hidden;position:relative}
+.simg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.simg:hover img{transform:scale(1.04)}
+.sbody{padding:60px 52px;display:flex;flex-direction:column;justify-content:center}
+
+/* CHECK LIST */
+.clist{list-style:none;margin-top:18px}
+.clist li{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);font-size:14px;color:#ccc;line-height:1.55}
+.clist li:last-child{border:none}
+.clist li::before{content:'';flex-shrink:0;width:22px;height:22px;margin-top:1px;border-radius:50%;border:1.5px solid var(--green);background:rgba(0,200,83,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300c853' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/13px no-repeat}
+
+/* PHOTO FULL */
+.pfull{width:100%;height:480px;position:relative;overflow:hidden}
+.pfull img{width:100%;height:100%;object-fit:cover;display:block}
+.pfull-cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);padding:40px 52px 32px}
+.pfull-cap h3{font-family:'Unbounded',sans-serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:8px}
+.pfull-cap p{font-size:14px;color:rgba(255,255,255,.7);max-width:500px}
+
+/* FEAT GRID */
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:30px 26px;transition:.3s}
+.fc:hover{border-color:rgba(0,200,83,.4);transform:translateY(-4px)}
+.fci{width:50px;height:50px;background:rgba(0,200,83,.1);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.fci svg{width:24px;height:24px}
+.fct{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;color:#fff;margin-bottom:10px}
+.fcd{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* MOTOR BANNER */
+.mbanner{position:relative;height:460px;overflow:hidden}
+.mbanner img{width:100%;height:100%;object-fit:cover;display:block}
+.mbanner-ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.15));display:flex;flex-direction:column;justify-content:center;padding:60px 72px}
+.mbanner-ov .stag{margin-bottom:14px}
+.mbanner-h{font-family:'Unbounded',sans-serif;font-size:30px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:18px;max-width:440px}
+.mbanner-p{font-size:14px;color:rgba(255,255,255,.7);max-width:380px;line-height:1.8}
+.mpills{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.mpill{background:rgba(0,200,83,.15);border:1px solid rgba(0,200,83,.4);color:var(--green);padding:8px 18px;border-radius:30px;font-size:12px;font-weight:600}
+
+/* PHOTO GRID */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.pgi{height:380px;overflow:hidden;position:relative}
+.pgi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.pgi:hover img{transform:scale(1.05)}
+.pgi-ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 55%);padding:20px 24px;display:flex;flex-direction:column;justify-content:flex-end}
+.pgi-t{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;color:#fff;margin-bottom:5px}
+.pgi-s{font-size:12px;color:rgba(255,255,255,.65)}
+
+/* SPEC TABLE */
+.stbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--r);overflow:hidden}
+.stbl tr{border-bottom:1px solid var(--border);transition:background .2s}
+.stbl tr:last-child{border:none}
+.stbl tr:hover{background:rgba(0,200,83,.04)}
+.stbl td{padding:15px 24px;font-size:14px}
+.stbl td:first-child{color:var(--muted);width:46%;font-weight:500}
+.stbl td:last-child{color:#fff;font-weight:600}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.b{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.b-w{grid-column:span 2}.b-t{grid-row:span 2}
+.bnum{font-family:'Unbounded',sans-serif;font-size:48px;font-weight:900;color:var(--green);line-height:1;margin-bottom:6px}
+.bunit{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.btit{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;color:#fff;margin-bottom:8px}
+.bsub{font-size:13px;color:var(--muted);line-height:1.6}
+.btag{display:inline-block;margin-top:14px;background:rgba(0,200,83,.12);border:1px solid rgba(0,200,83,.3);color:var(--green);padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600}
+
+/* BOX */
+.bgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:36px}
+.bi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px 16px;text-align:center;transition:.25s}
+.bi:hover{border-color:rgba(0,200,83,.4);transform:translateY(-3px)}
+.bic{font-size:30px;margin-bottom:10px;display:block}
+.bin{font-size:12px;color:var(--muted);line-height:1.4}
+
+/* FAQ */
+.faq{margin-top:36px}
+.fq{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.fq-q{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer}
+.fq-qt{font-size:14px;font-weight:600;color:#fff;line-height:1.5}
+.fq-arr{width:28px;height:28px;min-width:28px;background:rgba(0,200,83,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.3s}
+.fq.open .fq-arr{background:var(--green);transform:rotate(45deg)}
+.fq-arr svg{width:14px;height:14px}
+.fq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.fq.open .fq-a{max-height:260px}
+.fq-ai{padding:0 24px 20px;font-size:13px;color:var(--muted);line-height:1.8}
+
+/* CTA */
+.cta{background:var(--green);padding:60px 56px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.cta-l h2{font-family:'Unbounded',sans-serif;font-size:26px;font-weight:900;color:#000;line-height:1.2;margin-bottom:10px}
+.cta-l p{font-size:14px;color:rgba(0,0,0,.65)}
+.cta-r{text-align:right}
+.cta-p{font-family:'Unbounded',sans-serif;font-size:40px;font-weight:900;color:#000;line-height:1;margin-bottom:5px}
+.cta-s{font-size:12px;color:rgba(0,0,0,.6)}
+
+@media(max-width:768px){
+  .hero,.split,.fgrid,.pgrid,.bento{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .bgrid{grid-template-columns:repeat(3,1fr)}
+  .sec,.hero-body{padding:48px 24px}
+  .sbody{padding:40px 24px}
+  .mbanner-ov{padding:40px 28px}
+  .mbanner-h{font-size:22px}
+  .cta{flex-direction:column;text-align:center}
+  .cta-r{text-align:center}
+  .b-w,.b-t{grid-column:span 1;grid-row:span 1}
+  .pfull{height:300px}
+  .pgi{height:260px}
+  .mbanner{height:340px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-img">
+    <img src="img1.jpg" alt="AKLUER 480L-A бігова доріжка">
+  </div>
+  <div class="hero-body">
+    <div class="tag-small">AKLUER 480L-A · Бігова доріжка</div>
+    <h1 class="h1">Рухайся.<br>Вдома.<br><em>Без меж.</em></h1>
+    <p class="desc">Компактна бігова доріжка з ручним нахилом до 5%, двигуном 2.5 к.с. і малошумною технологією — для тренувань вдома або в офісі в будь-який час.</p>
+    <div class="chips">
+      <span class="chip">2.5 к.с. двигун</span>
+      <span class="chip">До 150 кг</span>
+      <span class="chip">1–6 км/год</span>
+      <span class="chip">&lt;45 дБ тихо</span>
+      <span class="chip">Складна</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ STATS ═══════ -->
+<div class="stats">
+  <div class="stat"><div class="stat-v">2.5</div><div class="stat-l">к.с. · Двигун</div></div>
+  <div class="stat"><div class="stat-v">150</div><div class="stat-l">кг · Макс. вага</div></div>
+  <div class="stat"><div class="stat-v">&lt;45</div><div class="stat-l">дБ · Тихий режим</div></div>
+  <div class="stat"><div class="stat-v">5%</div><div class="stat-l">Ручний нахил</div></div>
+</div>
+
+<!-- ═══════ INCLINE SPLIT ═══════ -->
+<section class="split">
+  <div class="simg">
+    <img src="img6.jpg" alt="Нахил 5% — більше калорій AKLUER 480L-A">
+  </div>
+  <div class="sbody" style="background:var(--dark2)">
+    <div class="stag">Нахил 0–5%</div>
+    <h2 class="sh">Підйом у гору —<br>прямо вдома</h2>
+    <p style="font-size:14px;color:var(--muted);line-height:1.8">Ручне регулювання нахилу активує більше груп м'язів і допомагає спалювати на <strong style="color:#fff">+75% більше калорій</strong> — без зайвого устаткування.</p>
+    <ul class="clist">
+      <li>0% Incline — 200 Ккал/год · комфортна ходьба</li>
+      <li>5% Incline — 350 Ккал/год · ефективне кардіо</li>
+      <li>Імітує підйом у гору, зміцнює литки та сідниці</li>
+      <li>3 рівні нахилу — просто регулюється вручну</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════ INCLINE PHOTO FULL ═══════ -->
+<div class="pfull">
+  <img src="img3.jpg" alt="Порівняння нахилу 0% та 5% — AKLUER 480L-A">
+  <div class="pfull-cap">
+    <h3>0% = 200 Ккал/год &nbsp;→&nbsp; 5% = 350 Ккал/год</h3>
+    <p>Один поворот ручки нахилу — і ваше тренування стає значно ефективнішим</p>
+  </div>
+</div>
+
+<!-- ═══════ FEATURES ═══════ -->
+<section class="sec sec-d">
+  <div class="stag">Переваги</div>
+  <h2 class="sh">Чому AKLUER 480L-A?</h2>
+  <div class="fgrid">
+
+    <div class="fc">
+      <div class="fci"><svg viewBox="0 0 24 24" fill="none" stroke="#00c853" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <div class="fct">Двигун 2.5 к.с.</div>
+      <div class="fcd">Плавна, стабільна робота від 1 до 6 км/год. Довговічний мотор витримує тривалі щоденні тренування без перегріву.</div>
+    </div>
+
+    <div class="fc">
+      <div class="fci"><svg viewBox="0 0 24 24" fill="none" stroke="#00c853" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+      <div class="fct">Тихіша за 45 дБ</div>
+      <div class="fcd">Малошумна технологія — тихіше за розмову. Тренуйся вранці або вночі, не турбуючи нікого.</div>
+    </div>
+
+    <div class="fc">
+      <div class="fci"><svg viewBox="0 0 24 24" fill="none" stroke="#00c853" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <div class="fct">LED + пульт ДК</div>
+      <div class="fcd">Дисплей — швидкість, час, дистанція, калорії. Пульт дозволяє керувати без зупинки тренування.</div>
+    </div>
+
+    <div class="fc">
+      <div class="fci"><svg viewBox="0 0 24 24" fill="none" stroke="#00c853" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12m0 0V2m0 10H2m10 0h10"/></svg></div>
+      <div class="fct">Система амортизації</div>
+      <div class="fcd">Гасить ударне навантаження на суглоби при кожному кроці. Безпечна для колін навіть при тривалих тренуваннях.</div>
+    </div>
+
+    <div class="fc">
+      <div class="fci"><svg viewBox="0 0 24 24" fill="none" stroke="#00c853" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      <div class="fct">Складна конструкція</div>
+      <div class="fcd">Складається за секунди. Ролики на основі — легко переміщувати. Ідеально для невеликих квартир.</div>
+    </div>
+
+    <div class="fc">
+      <div class="fci"><svg viewBox="0 0 24 24" fill="none" stroke="#00c853" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+      <div class="fct">Антиковзке полотно</div>
+      <div class="fcd">Рифлене покриття надійно тримає стопу при будь-якому нахилі — додаткова безпека кожного тренування.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ MOTOR BANNER ═══════ -->
+<div class="mbanner">
+  <img src="img5.jpg" alt="Двигун AKLUER 480L-A 2.5 к.с. — вигляд в розрізі">
+  <div class="mbanner-ov">
+    <div class="stag">Серце доріжки</div>
+    <h2 class="mbanner-h">Потужний DC-мотор 2.5 к.с. — надійність на роки</h2>
+    <p class="mbanner-p">Безшумні підшипники, захист від перегріву та стабільна потужність при будь-якому навантаженні. Двигун забезпечує рівну роботу полотна на всіх швидкостях та нахилах.</p>
+    <div class="mpills">
+      <span class="mpill">Тихий DC-мотор</span>
+      <span class="mpill">Захист від перегріву</span>
+      <span class="mpill">Стабільна потужність</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ DISPLAY + REMOTE SPLIT ═══════ -->
+<section class="split" style="min-height:520px">
+  <div class="sbody sec-d3" style="order:1">
+    <div class="stag">Управління</div>
+    <h2 class="sh">Контроль<br>у ваших руках</h2>
+    <p style="font-size:14px;color:var(--muted);line-height:1.8">LED-дисплей показує всі ключові показники в реальному часі. Компактний пульт ДК дозволяє регулювати швидкість і перемикати режими без зупинки.</p>
+    <ul class="clist">
+      <li>LED-екран: швидкість, час, дистанція, калорії</li>
+      <li>Пульт ДК — управління без зупинки тренування</li>
+      <li>Кнопки +/– швидкості та аварійна зупинка</li>
+      <li>Чіткий та яскравий дисплей</li>
+    </ul>
+  </div>
+  <div class="simg" style="order:2">
+    <img src="img4.jpg" alt="LED дисплей і пульт дистанційного керування AKLUER 480L-A">
+  </div>
+</section>
+
+<!-- ═══════ PHOTO GRID — AMORTIZATION + HOME ═══════ -->
+<div class="pgrid">
+  <div class="pgi">
+    <img src="img2.jpg" alt="Система амортизації та антиковзке покриття AKLUER 480L-A">
+    <div class="pgi-ov">
+      <div class="pgi-t">Шестикутна амортизація</div>
+      <div class="pgi-s">Знижує ударне навантаження на суглоби при кожному кроці</div>
+    </div>
+  </div>
+  <div class="pgi">
+    <img src="img3.jpg" alt="AKLUER 480L-A вдома під стоячим столом">
+    <div class="pgi-ov">
+      <div class="pgi-t">Під стіл або в офіс</div>
+      <div class="pgi-s">Ультракомпактний профіль — тренуйся поки працюєш</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ HOME USE SPLIT ═══════ -->
+<section class="split">
+  <div class="simg">
+    <img src="img3.jpg" alt="AKLUER 480L-A використання вдома під стоячим столом">
+  </div>
+  <div class="sbody sec-d2">
+    <div class="stag">Для дому та офісу</div>
+    <h2 class="sh">Ходи поки<br>працюєш</h2>
+    <p style="font-size:14px;color:var(--muted);line-height:1.8">480L-A ідеально підходить для роботи під стоячим столом. Тихий режим і компактний профіль — тренуйся без пауз у будь-якому приміщенні.</p>
+    <ul class="clist">
+      <li>Ідеально під стоячий стіл (under-desk)</li>
+      <li>Тихий режим — не заважає дзвінкам та нарадам</li>
+      <li>Для домашнього офісу, вітальні та спальні</li>
+      <li>Ролики — легко пересувати між кімнатами</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════ BENTO ═══════ -->
+<section class="sec sec-d2">
+  <div class="stag">Ключові цифри</div>
+  <h2 class="sh">Усе що важливо</h2>
+  <div class="bento">
+    <div class="b b-t" style="background:linear-gradient(160deg,#0a1a10,#0d1a12)">
+      <div>
+        <div class="bunit">Макс. навантаження</div>
+        <div class="bnum">150</div>
+        <div class="bunit">кілограм</div>
+      </div>
+      <div class="bsub" style="margin-top:auto;padding-top:20px">Підходить для будь-якої комплекції та рівня підготовки</div>
+    </div>
+    <div class="b">
+      <div class="btit">Складна конструкція</div>
+      <div class="bsub">Зберігається вертикально — займає місце як парасолька</div>
+      <div style="font-size:30px;margin-top:16px">📐</div>
+    </div>
+    <div class="b">
+      <div class="bnum" style="font-size:38px">22</div>
+      <div class="bunit">кг · вага</div>
+      <div class="bsub" style="margin-top:8px">Ролики для переміщення без підняття</div>
+    </div>
+    <div class="b b-w" style="background:linear-gradient(90deg,rgba(0,200,83,.08),rgba(0,200,83,.02))">
+      <div class="btit">Антиковзке полотно + шестикутна амортизація</div>
+      <div class="bsub">Надійна фіксація стопи та захист суглобів при кожному кроці тренування</div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <span class="btag">Антиковзкий</span>
+        <span class="btag">Захист суглобів</span>
+        <span class="btag">Безпечний</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SPECS ═══════ -->
+<section class="sec sec-d">
+  <div class="stag">Характеристики</div>
+  <h2 class="sh">Технічні параметри</h2>
+  <table class="stbl">
+    <tr><td>Тип пристрою</td><td>Бігова доріжка / доріжка під стіл</td></tr>
+    <tr><td>Потужність двигуна</td><td>2.5 к.с. (Horse Power)</td></tr>
+    <tr><td>Діапазон швидкості</td><td>1 – 6 км/год</td></tr>
+    <tr><td>Кут нахилу</td><td>0 – 5% (ручне регулювання)</td></tr>
+    <tr><td>Рівень шуму</td><td>&lt; 45 дБ</td></tr>
+    <tr><td>Максимальне навантаження</td><td>150 кг</td></tr>
+    <tr><td>Вага пристрою</td><td>22 кг</td></tr>
+    <tr><td>Дисплей</td><td>LED (швидкість, час, дистанція, калорії)</td></tr>
+    <tr><td>Керування</td><td>Пульт дистанційного керування</td></tr>
+    <tr><td>Амортизація</td><td>Шестикутна система пом'якшення</td></tr>
+    <tr><td>Покриття полотна</td><td>Антиковзке, рифлене</td></tr>
+    <tr><td>Конструкція</td><td>Складна для компактного зберігання</td></tr>
+    <tr><td>Переміщення</td><td>Вбудовані транспортні ролики</td></tr>
+    <tr><td>Колір</td><td>Чорний / Зелений</td></tr>
+  </table>
+</section>
+
+<!-- ═══════ BOX ═══════ -->
+<section class="sec sec-d2">
+  <div class="stag">Комплектація</div>
+  <h2 class="sh">Що у коробці?</h2>
+  <div class="bgrid">
+    <div class="bi"><span class="bic">🏃</span><div class="bin">Бігова доріжка AKLUER 480L-A</div></div>
+    <div class="bi"><span class="bic">🔌</span><div class="bin">Шнур живлення</div></div>
+    <div class="bi"><span class="bic">📱</span><div class="bin">Пульт дистанційного керування</div></div>
+    <div class="bi"><span class="bic">📖</span><div class="bin">Посібник користувача</div></div>
+    <div class="bi"><span class="bic">🔧</span><div class="bin">Шестигранний ключ + силіконова олія</div></div>
+  </div>
+</section>
+
+<!-- ═══════ FAQ ═══════ -->
+<section class="sec sec-d">
+  <div class="stag">FAQ</div>
+  <h2 class="sh">Часті запитання</h2>
+  <div class="faq">
+    <div class="fq">
+      <div class="fq-q" onclick="this.parentElement.classList.toggle('open')">
+        <span class="fq-qt">Це доріжка для бігу чи тільки для ходьби?</span>
+        <span class="fq-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </div>
+      <div class="fq-a"><div class="fq-ai">480L-A — це насамперед доріжка для інтенсивної ходьби та легкого кроку (до 6 км/год). Ідеальна для оздоровчих тренувань, роботи під стоячим столом і щоденних кардіо-сесій. Для повноцінного бігу рекомендуємо моделі зі швидкістю 12+ км/год.</div></div>
+    </div>
+    <div class="fq">
+      <div class="fq-q" onclick="this.parentElement.classList.toggle('open')">
+        <span class="fq-qt">Чи буде чути у квартирі? Чи заважатиме сусідам?</span>
+        <span class="fq-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </div>
+      <div class="fq-a"><div class="fq-ai">Рівень шуму &lt;45 дБ — тихіше за звичайну розмову (60 дБ). Додаткова амортизаційна система гасить вібрації від кожного кроку. Рекомендуємо підкласти гумовий килимок — це ще більше зменшить вібрацію на підлогу.</div></div>
+    </div>
+    <div class="fq">
+      <div class="fq-q" onclick="this.parentElement.classList.toggle('open')">
+        <span class="fq-qt">Як регулюється нахил? Потрібно зупиняти доріжку?</span>
+        <span class="fq-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </div>
+      <div class="fq-a"><div class="fq-ai">Нахил регулюється вручну — механічно. Для зміни потрібно зупинитись, злегка підняти передній торець і перефіксувати підпорки. Займає 10–15 секунд. Доступно 3 рівні: 0%, ~2.5% і 5%.</div></div>
+    </div>
+    <div class="fq">
+      <div class="fq-q" onclick="this.parentElement.classList.toggle('open')">
+        <span class="fq-qt">Скільки місця займає в складеному стані?</span>
+        <span class="fq-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </div>
+      <div class="fq-a"><div class="fq-ai">У складеному стані зберігається вертикально біля стіни або під ліжком. Вбудовані ролики дозволяють легко переміщувати її навіть одній людині незважаючи на вагу 22 кг.</div></div>
+    </div>
+    <div class="fq">
+      <div class="fq-q" onclick="this.parentElement.classList.toggle('open')">
+        <span class="fq-qt">Як доглядати за доріжкою?</span>
+        <span class="fq-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </div>
+      <div class="fq-a"><div class="fq-ai">Кожні 3 місяці або 200 годин роботи змащуйте полотно силіконовою олією (входить у комплект). Наносьте олію під полотно за допомогою шестигранного ключа (також у комплекті). Весь процес займає 5 хвилин і значно продовжує термін служби.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA ═══════ -->
+<div class="cta">
+  <div class="cta-l">
+    <h2>AKLUER 480L-A —<br>почни рухатись сьогодні</h2>
+    <p>Компактна. Тиха. Потужна. Для дому та офісу.</p>
+  
+  </div>
+
+</div>
+
+</body>
+</html>
